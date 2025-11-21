@@ -1,0 +1,119 @@
+/* minimal css - you can expand */
+body{background:#f8f9fb}
+
+/* Fade / modern UI */
+.fade-in {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 420ms cubic-bezier(.2,.8,.2,1), transform 420ms cubic-bezier(.2,.8,.2,1);
+    will-change: opacity, transform;
+}
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Slight elevation on hover for list items */
+.list-item {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    backface-visibility: hidden;
+}
+.list-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(22,28,37,0.06);
+}
+
+/* Subtle card tweak */
+.card {
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.card-header { border-bottom: 0; }
+
+/* Buttons micro interaction */
+.btn {
+    transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.btn:active { transform: translateY(1px); }
+
+/* Responsive spacing */
+@media (max-width: 576px) {
+    .container { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* Soft theme variables */
+:root{
+    --soft-bg: #f8f9fb;
+    --card-bg: #ffffff;
+    --accent: #0d6efd;        /* bootstrap primary */
+    --accent-deep: #0b5ed7;
+    --muted-text: #495057;
+    --input-bg: #ffffff;
+    --input-border: #ced4da;
+    --btn-primary-bg: #0d6efd;
+    --btn-warning-bg: #ffc107;
+    --btn-danger-bg: #dc3545;
+    --badge-done-bg: #198754;
+    --surface-shadow: rgba(0,0,0,0.08);
+}
+
+/* page background and base text */
+body{
+    background: var(--soft-bg);
+    color: var(--muted-text);
+}
+
+/* Card tweaks */
+.card {
+    background: var(--card-bg);
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--surface-shadow);
+}
+.card-header {
+    background: var(--accent);
+    color: #ffffff;
+    border-bottom: 0;
+}
+
+/* Form controls */
+.form-control {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    color: #2f3a44;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--btn-primary-bg);
+    border-color: transparent;
+    color: #ffffff;
+    border-radius: 8px;
+}
+.btn-warning {
+    background-color: var(--btn-warning-bg);
+    color: #212529;
+    border-radius: 8px;
+}
+.btn-danger {
+    background-color: var(--btn-danger-bg);
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+/* Badge for completed */
+.badge.bg-success {
+    background-color: var(--badge-done-bg) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+/* Soft hover for list items */
+.list-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(32,40,55,0.06);
+}
