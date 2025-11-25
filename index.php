@@ -13,13 +13,13 @@ switch ($action) {
         header('Location: index.php');
         exit;
     case 'complete':
-        $id = $_GET['id'] ?? '';
-        $controller->markAsCompleted($id);
+        $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+        if ($id > 0) $controller->markAsCompleted($id);
         header('Location: index.php');
         exit;
     case 'delete':
-        $id = $_GET['id'] ?? '';
-        $controller->delete($id);
+        $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+        if ($id > 0) $controller->delete($id);
         header('Location: index.php');
         exit;
     case 'search':
@@ -33,5 +33,11 @@ if (!isset($todos)) {
     $todos = $controller->index();
 }
 
+// fallback sederhana sesuai snippet Anda (tidak akan ganda karena $todos sudah di-set)
+if (empty($todos)) {
+    $todos = $controller->index();
+}
+
+// Merender tampilan
 require __DIR__ . '/views/listTodos.php';
 ?>
